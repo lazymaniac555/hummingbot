@@ -48,11 +48,32 @@ class BybitConfigMap(BaseConnectorConfigMap):
 
 KEYS = BybitConfigMap.model_construct()
 
-OTHER_DOMAINS = ["bybit_testnet"]
-OTHER_DOMAINS_PARAMETER = {"bybit_testnet": "bybit_testnet"}
-OTHER_DOMAINS_EXAMPLE_PAIR = {"bybit_testnet": "BTC-USDT"}
-OTHER_DOMAINS_DEFAULT_FEES = {"bybit_testnet": DEFAULT_FEES}
+OTHER_DOMAINS = ["bybit_demo", "bybit_testnet"]
+OTHER_DOMAINS_PARAMETER = {"bybit_demo": "bybit_demo", "bybit_testnet": "bybit_testnet"}
+OTHER_DOMAINS_EXAMPLE_PAIR = {"bybit_demo": "BTC-USDT", "bybit_testnet": "BTC-USDT"}
+OTHER_DOMAINS_DEFAULT_FEES = {"bybit_demo": DEFAULT_FEES, "bybit_testnet": DEFAULT_FEES}
 
+class BybitDemoConfigMap(BaseConnectorConfigMap):
+    connector: str = "bybit_demo"
+    bybit_demo_api_key: SecretStr = Field(
+        default=...,
+        json_schema_extra={
+            "prompt": "Enter your Bybit Demo API key",
+            "is_secure": True,
+            "is_connect_key": True,
+            "prompt_on_new": True,
+        }
+    )
+    bybit_demo_api_secret: SecretStr = Field(
+        default=...,
+        json_schema_extra={
+            "prompt": "Enter your Bybit Demo API secret",
+            "is_secure": True,
+            "is_connect_key": True,
+            "prompt_on_new": True,
+        }
+    )
+    model_config = ConfigDict(title="bybit_demo")
 
 class BybitTestnetConfigMap(BaseConnectorConfigMap):
     connector: str = "bybit_testnet"
@@ -77,4 +98,7 @@ class BybitTestnetConfigMap(BaseConnectorConfigMap):
     model_config = ConfigDict(title="bybit_testnet")
 
 
-OTHER_DOMAINS_KEYS = {"bybit_testnet": BybitTestnetConfigMap.model_construct()}
+OTHER_DOMAINS_KEYS = {
+    "bybit_demo": BybitDemoConfigMap.model_construct(),
+    "bybit_testnet": BybitTestnetConfigMap.model_construct()
+}

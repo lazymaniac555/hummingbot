@@ -86,16 +86,45 @@ class BybitPerpetualConfigMap(BaseConnectorConfigMap):
 
 KEYS = BybitPerpetualConfigMap.model_construct()
 
-OTHER_DOMAINS = ["bybit_perpetual_testnet"]
-OTHER_DOMAINS_PARAMETER = {"bybit_perpetual_testnet": "bybit_perpetual_testnet"}
-OTHER_DOMAINS_EXAMPLE_PAIR = {"bybit_perpetual_testnet": "BTC-USDT"}
+OTHER_DOMAINS = ["bybit_perpetual_demo", "bybit_perpetual_testnet"]
+OTHER_DOMAINS_PARAMETER = {
+    "bybit_perpetual_demo": "bybit_perpetual_demo",
+    "bybit_perpetual_testnet": "bybit_perpetual_testnet"
+}
+OTHER_DOMAINS_EXAMPLE_PAIR = {
+    "bybit_perpetual_demo": "BTC-USDT",
+    "bybit_perpetual_testnet": "BTC-USDT"
+}
 OTHER_DOMAINS_DEFAULT_FEES = {
+    "bybit_perpetual_demo": DEFAULT_FEES,
     "bybit_perpetual_testnet": TradeFeeSchema(
         maker_percent_fee_decimal=Decimal("-0.00025"),
         taker_percent_fee_decimal=Decimal("0.00075"),
     )
 }
 
+
+class BybitPerpetualDemoConfigMap(BaseConnectorConfigMap):
+    connector: str = "bybit_perpetual_demo"
+    bybit_perpetual_demo_api_key: SecretStr = Field(
+        default=...,
+        json_schema_extra={
+            "prompt": "Enter your Bybit Perpetual Demo API key",
+            "is_secure": True,
+            "is_connect_key": True,
+            "prompt_on_new": True,
+        }
+    )
+    bybit_perpetual_demo_secret_key: SecretStr = Field(
+        default=...,
+        json_schema_extra={
+            "prompt": "Enter your Bybit Perpetual Demo API secret",
+            "is_secure": True,
+            "is_connect_key": True,
+            "prompt_on_new": True,
+        }
+    )
+    model_config = ConfigDict(title="bybit_perpetual_demo")
 
 class BybitPerpetualTestnetConfigMap(BaseConnectorConfigMap):
     connector: str = "bybit_perpetual_testnet"
@@ -121,5 +150,6 @@ class BybitPerpetualTestnetConfigMap(BaseConnectorConfigMap):
 
 
 OTHER_DOMAINS_KEYS = {
+    "bybit_perpetual_demo": BybitPerpetualDemoConfigMap.model_construct(),
     "bybit_perpetual_testnet": BybitPerpetualTestnetConfigMap.model_construct()
 }

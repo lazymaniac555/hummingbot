@@ -14,16 +14,19 @@ TIME_IN_FORCE_GTC = "GTC"
 # Base URL
 REST_URLS = {
     "bybit_main": "https://api.bybit.com",
+    "bybit_demo": "https://api-demo.bybit.com",
     "bybit_testnet": "https://api-testnet.bybit.com"
 }
 
 WSS_PUBLIC_URL = {
     "bybit_main": "wss://stream.bybit.com/v5/public/spot",
+    "bybit_demo": "wss://stream.bybit.com/v5/public/spot",
     "bybit_testnet": "wss://stream-testnet.bybit.com/v5/public/spot"
 }
 
 WSS_PRIVATE_URL = {
     "bybit_main": "wss://stream.bybit.com/v5/private",
+    "bybit_demo": "wss://stream-demo.bybit.com/v5/private",
     "bybit_testnet": "wss://stream-testnet.bybit.com/v5/private"
 }
 
