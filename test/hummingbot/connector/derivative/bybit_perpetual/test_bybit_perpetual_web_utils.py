@@ -16,17 +16,26 @@ class BybitPerpetualWebUtilsTest(unittest.TestCase):
         url = web_utils.get_rest_url_for_endpoint(endpoint, domain="bybit_perpetual_main")
         self.assertEqual("https://api.bybit.com/testEndpoint/linear", url)
 
+        url = web_utils.get_rest_url_for_endpoint(endpoint, domain="bybit_perpetual_demo")
+        self.assertEqual("https://api-demo.bybit.com/testEndpoint/linear", url)
+
         url = web_utils.get_rest_url_for_endpoint(endpoint, domain="bybit_perpetual_testnet")
         self.assertEqual("https://api-testnet.bybit.com/testEndpoint/linear", url)
 
         url = web_utils.get_rest_url_for_endpoint(endpoint, trading_pair=linear_pair, domain="bybit_perpetual_main")
         self.assertEqual("https://api.bybit.com/testEndpoint/linear", url)
 
+        url = web_utils.get_rest_url_for_endpoint(endpoint, trading_pair=linear_pair, domain="bybit_perpetual_demo")
+        self.assertEqual("https://api-demo.bybit.com/testEndpoint/linear", url)
+
         url = web_utils.get_rest_url_for_endpoint(endpoint, trading_pair=linear_pair, domain="bybit_perpetual_testnet")
         self.assertEqual("https://api-testnet.bybit.com/testEndpoint/linear", url)
 
         url = web_utils.get_rest_url_for_endpoint(endpoint, trading_pair=non_linear_pair, domain="bybit_perpetual_main")
         self.assertEqual("https://api.bybit.com/testEndpoint/non_linear", url)
+
+        url = web_utils.get_rest_url_for_endpoint(endpoint, trading_pair=non_linear_pair, domain="bybit_perpetual_demo")
+        self.assertEqual("https://api-demo.bybit.com/testEndpoint/non_linear", url)
 
         url = web_utils.get_rest_url_for_endpoint(
             endpoint, trading_pair=non_linear_pair, domain="bybit_perpetual_testnet"
@@ -40,6 +49,9 @@ class BybitPerpetualWebUtilsTest(unittest.TestCase):
         url = web_utils.wss_linear_public_url("bybit_perpetual_main")
         self.assertEqual(CONSTANTS.WSS_LINEAR_PUBLIC_URLS.get("bybit_perpetual_main"), url)
 
+        url = web_utils.wss_linear_public_url("bybit_perpetual_demo")
+        self.assertEqual(CONSTANTS.WSS_LINEAR_PUBLIC_URLS.get("bybit_perpetual_demo"), url)
+
         url = web_utils.wss_linear_public_url("bybit_perpetual_testnet")
         self.assertEqual(CONSTANTS.WSS_LINEAR_PUBLIC_URLS.get("bybit_perpetual_testnet"), url)
 
@@ -49,6 +61,9 @@ class BybitPerpetualWebUtilsTest(unittest.TestCase):
 
         url = web_utils.wss_linear_private_url("bybit_perpetual_main")
         self.assertEqual(CONSTANTS.WSS_LINEAR_PRIVATE_URLS.get("bybit_perpetual_main"), url)
+
+        url = web_utils.wss_linear_private_url("bybit_perpetual_demo")
+        self.assertEqual(CONSTANTS.WSS_LINEAR_PRIVATE_URLS.get("bybit_perpetual_demo"), url)
 
         url = web_utils.wss_linear_private_url("bybit_perpetual_testnet")
         self.assertEqual(CONSTANTS.WSS_LINEAR_PRIVATE_URLS.get("bybit_perpetual_testnet"), url)
@@ -60,6 +75,9 @@ class BybitPerpetualWebUtilsTest(unittest.TestCase):
         url = web_utils.wss_non_linear_public_url("bybit_perpetual_main")
         self.assertEqual(CONSTANTS.WSS_NON_LINEAR_PUBLIC_URLS.get("bybit_perpetual_main"), url)
 
+        url = web_utils.wss_non_linear_public_url("bybit_perpetual_demo")
+        self.assertEqual(CONSTANTS.WSS_NON_LINEAR_PUBLIC_URLS.get("bybit_perpetual_demo"), url)
+
         url = web_utils.wss_non_linear_public_url("bybit_perpetual_testnet")
         self.assertEqual(CONSTANTS.WSS_NON_LINEAR_PUBLIC_URLS.get("bybit_perpetual_testnet"), url)
 
@@ -69,6 +87,9 @@ class BybitPerpetualWebUtilsTest(unittest.TestCase):
 
         url = web_utils.wss_non_linear_private_url("bybit_perpetual_main")
         self.assertEqual(CONSTANTS.WSS_NON_LINEAR_PRIVATE_URLS.get("bybit_perpetual_main"), url)
+
+        url = web_utils.wss_non_linear_private_url("bybit_perpetual_demo")
+        self.assertEqual(CONSTANTS.WSS_NON_LINEAR_PRIVATE_URLS.get("bybit_perpetual_demo"), url)
 
         url = web_utils.wss_non_linear_private_url("bybit_perpetual_testnet")
         self.assertEqual(CONSTANTS.WSS_NON_LINEAR_PRIVATE_URLS.get("bybit_perpetual_testnet"), url)
